@@ -13,9 +13,6 @@
 
   <style>
     :root {
-      --gold-light: #fde68a;
-      --gold-mid: #e5b96c;
-      --gold-dark: #9a6b26;
       --forge-bg: #110c09;
     }
 
@@ -36,7 +33,6 @@
       font-family: 'Cinzel', serif;
     }
 
-    /* Franja superior de anuncios, redes y moneda */
     .forge-top-bar {
       background: linear-gradient(180deg, rgba(16, 11, 8, 0.96) 0%, rgba(24, 17, 13, 0.94) 100%);
       border-bottom: 1px solid rgba(154, 107, 38, 0.45);
@@ -44,21 +40,20 @@
       backdrop-filter: blur(6px);
     }
 
+    .brand-horizontal-banner {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(18, 12, 9, 0.92) 0%, rgba(12, 8, 6, 0.95) 100%);
+      border-bottom: 1px solid rgba(154, 107, 38, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+    }
+
     .currency-select {
       background-color: #1c1511;
       border: 1px solid #6c5a4c;
       color: #f3ead8;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .currency-select:hover,
-    .currency-select:focus {
-      border-color: #d4a354;
-      outline: none;
-      box-shadow: 0 0 10px rgba(212, 163, 84, 0.25);
-    }
-
-    /* Fondo con Background.png */
     .forge-scene-bg {
       position: fixed;
       inset: 0;
@@ -72,7 +67,6 @@
       background-repeat: no-repeat;
     }
 
-    /* Chispas flotantes de la forja */
     @keyframes floatSpark {
       0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
       20% { opacity: 0.9; }
@@ -92,7 +86,6 @@
       animation: floatSpark linear infinite;
     }
 
-    /* Marco exterior metálico con remaches */
     .forged-outer-frame {
       position: relative;
       background: linear-gradient(180deg, rgba(20, 15, 12, 0.86) 0%, rgba(14, 10, 8, 0.91) 100%);
@@ -106,7 +99,6 @@
       backdrop-filter: blur(3px);
     }
 
-    /* Remaches metálicos en esquinas */
     .rivet {
       position: absolute;
       width: 12px;
@@ -117,7 +109,6 @@
       z-index: 15;
     }
 
-    /* Título metálico dorado para vista detalle */
     .gold-metallic-text {
       background: linear-gradient(180deg, #fff3c4 0%, #ecc374 42%, #c98f3a 75%, #f5d58e 100%);
       -webkit-background-clip: text;
@@ -125,7 +116,6 @@
       filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 18px rgba(235, 165, 52, 0.28));
     }
 
-    /* Paneles oscuros para cada fila de 4 items */
     .parchment-row-panel {
       background: linear-gradient(180deg, rgba(16, 12, 9, 0.82) 0%, rgba(22, 16, 12, 0.86) 50%, rgba(15, 11, 9, 0.84) 100%);
       border: 1px solid rgba(114, 92, 68, 0.35);
@@ -135,7 +125,6 @@
       border-radius: 12px;
     }
 
-    /* Marco de retrato de producto */
     .product-portrait-frame {
       position: relative;
       background: radial-gradient(circle at 50% 42%, #3a271d 0%, #221610 65%, #140d09 100%);
@@ -149,31 +138,181 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* Escala la foto dentro del marco para eliminar completamente los bordes blancos/negros */
-    .product-photo-crop {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.68);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .placeholder-slot {
+      cursor: pointer;
     }
 
-    .product-card:hover .product-portrait-frame {
-      transform: translateY(-5px) scale(1.02);
+    .placeholder-slot:hover .product-portrait-frame {
+      transform: translateY(-3px);
       border-color: #d6a452;
       box-shadow:
         0 0 0 1px #3d2c14,
-        0 0 24px rgba(230, 169, 68, 0.35),
-        0 16px 30px rgba(0, 0, 0, 0.85);
+        0 0 20px rgba(230, 169, 68, 0.3),
+        0 14px 26px rgba(0, 0, 0, 0.85);
     }
 
-    .product-card:hover .product-photo-crop {
-      transform: scale(1.75);
-    }
-
-    .product-card:hover .product-title-text {
+    .placeholder-slot:hover .placeholder-label {
       color: #fde68a;
-      text-shadow: 0 0 12px rgba(245, 185, 66, 0.45);
+      text-shadow: 0 0 12px rgba(245, 185, 66, 0.4);
+    }
+
+    /* Frame central Forjacn.jpg: ocupa todo el ancho horizontal y hace zoom mantendo proporción */
+    .forjacn-hero-frame {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border: 3px solid #4d3f35;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #16100c;
+      box-shadow:
+        0 0 0 1px #1d1612,
+        0 14px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .forjacn-hero-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.14);
+      transition: transform 0.45s ease;
+    }
+
+    .forjacn-hero-frame:hover .forjacn-hero-img {
+      transform: scale(1.19);
+    }
+
+    .forjacn-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(10, 7, 5, 0.62) 0%, rgba(10, 7, 5, 0.36) 75%, rgba(10, 7, 5, 0.58) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .forjacn-hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(1.65rem, 4.5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: 1.5px;
+      color: #fff6dc;
+      text-shadow:
+        0 2px 0 #140c07,
+        0 -2px 0 #140c07,
+        2px 0 0 #140c07,
+        -2px 0 0 #140c07,
+        0 6px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .discord-cta-btn {
+      background: rgba(18, 13, 10, 0.88);
+      border: 1.5px solid #e5b96c;
+      color: #fff3d1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(229, 185, 108, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .discord-cta-btn:hover {
+      background: rgba(34, 24, 17, 0.96);
+      border-color: #fde68a;
+      color: #fde68a;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.95), 0 0 24px rgba(253, 230, 138, 0.4);
+    }
+
+    .media-split-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .media-split-layout {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .media-left-col {
+        flex: 0 0 20%;
+        max-width: 20%;
+      }
+      .media-right-col {
+        flex: 1 1 80%;
+        max-width: calc(80% - 16px);
+        min-width: 0;
+      }
+    }
+
+    .forge-carousel-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+    }
+
+    .forge-carousel-track::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .forge-carousel-track::-webkit-scrollbar-track {
+      background: rgba(14, 10, 8, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(108, 90, 76, 0.35);
+    }
+
+    .forge-carousel-track::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #9a6419, #d99b38);
+      border-radius: 999px;
+    }
+
+    .forge-carousel-track::-webkit-scrollbar-thumb:hover {
+      background: #eab04e;
+    }
+
+    .carousel-media-item {
+      flex: 0 0 calc((100% - 36px) / 4);
+      min-width: calc((100% - 36px) / 4);
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 639px) {
+      .carousel-media-item {
+        flex: 0 0 calc((100% - 12px) / 2);
+        min-width: calc((100% - 12px) / 2);
+      }
+    }
+
+    .media-slot-card:hover .product-portrait-frame {
+      border-color: #d6a452;
+      box-shadow: 0 0 18px rgba(230, 169, 68, 0.3), 0 10px 20px rgba(0, 0, 0, 0.85);
+    }
+
+    .media-slot-card:hover .media-slot-label {
+      color: #fde68a;
+    }
+
+    .forge-btn-primary {
+      background: linear-gradient(180deg, #d99b38 0%, #9a6419 100%);
+      border: 1px solid #fde68a;
+      color: #140d07;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(217, 155, 56, 0.35);
+      transition: all 0.2s ease;
     }
 
     .forge-btn-secondary {
@@ -184,10 +323,33 @@
       transition: all 0.2s ease;
     }
 
-    .forge-btn-secondary:hover {
-      border-color: #d4a354;
-      color: #fff3d1;
-      background: linear-gradient(180deg, #3a2f28 0%, #241d19 100%);
+    /* Pie de página en barra horizontal completa (sin frame) */
+    .full-width-forge-footer {
+      width: 100%;
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(18, 12, 9, 0.95) 0%, rgba(10, 7, 5, 0.98) 100%);
+      border-top: 1.5px solid rgba(154, 107, 38, 0.45);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.85);
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-link-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #e5b96c;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link-title:hover {
+      color: #fde68a;
     }
 
     @keyframes fadeSlideIn {
@@ -198,68 +360,32 @@
     .view-animate {
       animation: fadeSlideIn 0.35s ease forwards;
     }
-
-    .runic-aura {
-      box-shadow: 0 0 45px rgba(56, 189, 248, 0.35), inset 0 0 30px rgba(56, 189, 248, 0.25) !important;
-      border-color: #38bdf8 !important;
-    }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden">
+<body class="min-h-screen overflow-x-hidden flex flex-col">
 
-  <!-- ========================================================= -->
-  <!-- FRANJA SUPERIOR: TEXTO + 3 REDES SOCIALES + MONEDA        -->
-  <!-- ========================================================= -->
+  <!-- FRANJA SUPERIOR -->
   <nav class="forge-top-bar w-full sticky top-0 z-30 px-3 sm:px-6 py-2">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-      
-      <!-- Espaciador izquierdo en desktop para centrar visualmente el bloque central -->
-      <div class="hidden md:block w-28"></div>
+      <div class="hidden md:block w-36"></div>
 
-      <!-- Centro: Texto + 3 links con iconos (Discord, TikTok, Instagram) -->
       <div class="flex flex-wrap items-center justify-center gap-3 mx-auto">
         <span class="text-amber-100/90 font-medium tracking-wide">
           Únete al gremio de La Forja Isekai:
         </span>
 
         <div class="flex items-center gap-2.5">
-          <!-- Discord -->
-          <a
-            href="https://discord.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Discord de La Forja Isekai"
-            aria-label="Discord"
-            class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded"
-          >
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" title="Discord de La Forja Isekai" aria-label="Discord" class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
             </svg>
           </a>
-
-          <!-- TikTok -->
-          <a
-            href="https://tiktok.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="TikTok de La Forja Isekai"
-            aria-label="TikTok"
-            class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded"
-          >
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" title="TikTok de La Forja Isekai" aria-label="TikTok" class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
           </a>
-
-          <!-- Instagram -->
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Instagram de La Forja Isekai"
-            aria-label="Instagram"
-            class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded"
-          >
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram de La Forja Isekai" aria-label="Instagram" class="text-amber-200/80 hover:text-amber-300 hover:scale-110 transition-all p-1 rounded">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
@@ -267,219 +393,251 @@
         </div>
       </div>
 
-      <!-- Extremo Derecho: Selector de Moneda (USD, EUR, CLP) -->
-      <div class="flex items-center justify-end ml-auto md:ml-0">
+      <div class="flex items-center gap-2 ml-auto md:ml-0">
         <label for="currency-selector" class="sr-only">Seleccionar moneda</label>
-        <select
-          id="currency-selector"
-          class="currency-select rounded-md px-2.5 py-1 text-xs font-semibold cursor-pointer"
-        >
+        <select id="currency-selector" class="currency-select rounded-md px-2.5 py-1 text-xs font-semibold cursor-pointer">
           <option value="USD">US $ USD</option>
           <option value="EUR">EU € EUR</option>
           <option value="CLP">CL $ CLP</option>
         </select>
-      </div>
 
+        <button id="open-cart-btn" type="button" class="forge-btn-secondary rounded-md px-2.5 py-1 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Ver lista de cotización">
+          <span>📜 Cotizar</span>
+          <span id="cart-badge" class="bg-amber-400 text-stone-950 font-bold text-[11px] px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- Contenedor con el padding original de la página -->
-  <div class="py-4 px-2 sm:py-7 sm:px-5 lg:px-8">
+  <!-- BARRA HORIZONTAL EXTERIOR: SOLO LOGO -->
+  <header class="brand-horizontal-banner w-full py-3 sm:py-4 px-4 select-none group relative z-20">
+    <a href="index.html" class="max-w-6xl mx-auto flex items-center justify-center">
+      <img
+        src="Logo.png"
+        alt="La Forja Isekai"
+        class="h-14 sm:h-20 w-auto object-contain mix-blend-lighten drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </a>
+  </header>
 
-    <!-- Fondo con Background.png -->
+  <!-- PANEL LATERAL: CARRO DE COTIZACIÓN -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+
+  <aside
+    id="quote-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-[#16100c] border-l-2 border-amber-700/60 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Lista de cotización"
+  >
+    <div class="p-4 sm:p-5 border-b border-amber-900/50 flex items-center justify-between bg-[#110c09]">
+      <div>
+        <h2 class="font-cinzel font-bold text-lg sm:text-xl gold-metallic-text">📜 Pergamino de Cotización</h2>
+        <p class="text-xs text-amber-200/70">Prepara tu pedido y envíalo por Instagram DM</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="forge-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+    <div class="p-4 sm:p-5 border-t border-amber-900/50 bg-[#110c09] space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-stone-300">Total estimado:</span>
+        <span id="cart-total-display" class="font-cinzel font-bold text-xl sm:text-2xl text-amber-300">$0 USD</span>
+      </div>
+
+      <p id="copy-feedback" class="hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 rounded-lg p-2.5 text-center">
+        ✅ ¡Resumen copiado! Abriendo Instagram DM para que solo tengas que <strong>Pegar</strong> y enviar.
+      </p>
+
+      <button id="send-ig-quote-btn" type="button" class="forge-btn-primary w-full py-3 px-4 rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+        <span>Cotizar por Instagram DM</span>
+      </button>
+
+      <div class="flex items-center justify-between gap-2">
+        <button id="copy-only-btn" type="button" class="forge-btn-secondary flex-1 py-2 px-3 rounded-lg text-xs cursor-pointer">📋 Solo copiar texto</button>
+        <button id="clear-cart-btn" type="button" class="forge-btn-secondary py-2 px-3 rounded-lg text-xs text-red-300 hover:text-red-200 cursor-pointer">Vaciar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="flex-1 py-4 px-2 sm:py-7 sm:px-5 lg:px-8 space-y-6 sm:space-y-8">
     <div class="forge-scene-bg"></div>
     <div id="sparks-container"></div>
 
-    <!-- Contenedor Principal Enmarcado -->
-    <div class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8">
-      <!-- Remaches metálicos en esquinas -->
+    <!-- FRAME 1: DIVIDIDO VERTICALMENTE -->
+    <main class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8 view-animate flex flex-col gap-6">
       <span class="rivet top-2.5 left-2.5"></span>
       <span class="rivet top-2.5 right-2.5"></span>
       <span class="rivet bottom-2.5 left-2.5"></span>
       <span class="rivet bottom-2.5 right-2.5"></span>
 
-      <!-- CABECERA: Única imagen Logo.png -->
-      <header
-        id="brand-header"
-        class="flex items-center justify-center pt-1 pb-5 sm:pb-7 cursor-pointer select-none group"
-        title="Volver al inicio del catálogo"
-      >
-        <img
-          src="Logo.png"
-          alt="La Forja Isekai"
-          class="w-full max-w-[540px] h-auto max-h-36 sm:max-h-44 object-contain mix-blend-lighten drop-shadow-[0_6px_16px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      </header>
-
-      <!-- ========================================================= -->
-      <!-- VISTA 1: CATÁLOGO PRINCIPAL                               -->
-      <!-- ========================================================= -->
-      <main id="catalog-view" class="view-animate space-y-6">
-        <!-- Fila 1 (Product 1 al Product 4) -->
-        <section id="panel-row-1" class="parchment-row-panel p-4 sm:p-5">
-          <div id="grid-row-1" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
-        </section>
-
-        <!-- Fila 2 (Product 5 al Product 8) -->
-        <section id="panel-row-2" class="parchment-row-panel p-4 sm:p-5">
-          <div id="grid-row-2" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
-        </section>
-
-        <!-- Fila 3 (Product 9 al Product 12) -->
-        <section id="panel-row-3" class="parchment-row-panel p-4 sm:p-5">
-          <div id="grid-row-3" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
-        </section>
-
-        <footer class="text-center text-xs sm:text-sm text-amber-100/60 pt-1 pb-1">
-          Haz clic en cualquier reliquia para inspeccionar sus detalles, materiales y compatibilidad de switches.
-        </footer>
-      </main>
-
-      <!-- ========================================================= -->
-      <!-- VISTA 2: DETALLE DE PRODUCTO (AL HACER CLICK EN UN ITEM)  -->
-      <!-- ========================================================= -->
-      <section id="detail-view" class="hidden view-animate">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-amber-900/50">
-          <button
-            id="back-to-catalog-top"
-            type="button"
-            class="forge-btn-secondary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 cursor-pointer"
-          >
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            <span>Volver al Catálogo</span>
-          </button>
-
-          <div class="flex items-center gap-2 text-xs text-amber-200/70">
-            <span>Catálogo</span>
-            <span>/</span>
-            <span id="breadcrumb-name" class="text-amber-300 font-semibold">Producto</span>
-          </div>
-        </div>
-
-        <div class="parchment-row-panel p-5 sm:p-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
-
-            <!-- Columna Izquierda: Visualización Ampliada del Keycap -->
-            <div class="lg:col-span-5 flex flex-col items-center">
-              <div
-                id="detail-artwork-box"
-                class="product-portrait-frame w-full max-w-[340px] aspect-square flex items-center justify-center transition-all duration-300"
-              ></div>
-
-              <div class="flex items-center gap-2 mt-4">
-                <button
-                  type="button"
-                  id="light-forge-btn"
-                  class="px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/70 bg-amber-500/20 text-amber-200 cursor-pointer transition"
-                >
-                  🔥 Luz de Forja
-                </button>
-                <button
-                  type="button"
-                  id="light-runic-btn"
-                  class="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-600 bg-stone-900/70 text-stone-300 hover:border-sky-400 hover:text-sky-200 cursor-pointer transition"
-                >
-                  ✨ Aura Rúnica
-                </button>
-              </div>
-            </div>
-
-            <!-- Columna Derecha: Información, Historia y Especificaciones -->
-            <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
-              <div>
-                <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                  <span id="detail-rarity" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border">
-                    Rareza
-                  </span>
-                  <span id="detail-sku" class="text-xs text-stone-400 font-mono">LFI-001</span>
-                </div>
-
-                <div class="flex flex-wrap items-baseline justify-between gap-4">
-                  <h2 id="detail-title" class="font-cinzel font-extrabold text-2xl sm:text-4xl gold-metallic-text">
-                    Nombre del Producto
-                  </h2>
-                  <span id="detail-price" class="font-cinzel font-bold text-3xl sm:text-4xl text-amber-200">
-                    $25
-                  </span>
-                </div>
-
-                <p id="detail-subtitle" class="text-amber-300/80 text-sm italic mt-1">
-                  Subtítulo temático
-                </p>
-              </div>
-
-              <div class="bg-black/40 border border-amber-900/40 rounded-lg p-4">
-                <h3 class="font-cinzel text-sm font-bold text-amber-300 uppercase tracking-wider mb-1.5">
-                  📜 Historia de la Forja
-                </h3>
-                <p id="detail-lore" class="text-stone-200/90 text-sm sm:text-base leading-relaxed">
-                  Descripción detallada de la pieza.
-                </p>
-              </div>
-
-              <div>
-                <h3 class="font-cinzel text-sm font-bold text-amber-300 uppercase tracking-wider mb-2.5">
-                  ⚒️ Especificaciones Técnicas
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-                  <div class="bg-stone-950/65 border border-stone-800 rounded-lg p-3">
-                    <span class="block text-stone-400 text-xs">Compatibilidad</span>
-                    <span id="detail-spec-compat" class="font-medium text-amber-100">Switches Cherry MX y clones (+)</span>
-                  </div>
-                  <div class="bg-stone-950/65 border border-stone-800 rounded-lg p-3">
-                    <span class="block text-stone-400 text-xs">Material</span>
-                    <span id="detail-spec-material" class="font-medium text-amber-100">Resina artesanal pintada a mano</span>
-                  </div>
-                  <div class="bg-stone-950/65 border border-stone-800 rounded-lg p-3">
-                    <span class="block text-stone-400 text-xs">Perfil de Tecla</span>
-                    <span id="detail-spec-profile" class="font-medium text-amber-100">Esculpido Artesanal (Fila R1 / Esc)</span>
-                  </div>
-                  <div class="bg-stone-950/65 border border-stone-800 rounded-lg p-3">
-                    <span class="block text-stone-400 text-xs">Base Incluida</span>
-                    <span id="detail-spec-base" class="font-medium text-amber-100">Posavasos de piedra pizarra natural</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-5 border-t border-amber-900/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button
-              id="back-to-catalog-bottom"
-              type="button"
-              class="forge-btn-secondary w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      <section class="parchment-row-panel p-4 sm:p-5">
+        <a href="catalogo.html" class="placeholder-slot flex flex-col items-center text-center max-w-md mx-auto block">
+          <div class="product-portrait-frame w-full h-44 sm:h-52 flex items-center justify-center mb-3.5">
+            <div class="flex flex-col items-center justify-center text-amber-200/75 gap-2">
+              <svg class="w-11 h-11 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
               </svg>
-              <span>Volver atrás al Catálogo Completo</span>
-            </button>
-
-            <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-              <button type="button" id="prev-product-btn" class="forge-btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">
-                ← Anterior
-              </button>
-              <button type="button" id="next-product-btn" class="forge-btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">
-                Siguiente →
-              </button>
+              <span class="text-[11px] uppercase tracking-widest text-amber-200/60 font-mono">Ir al Catálogo</span>
             </div>
           </div>
+          <h2 class="placeholder-label font-cinzel font-bold text-xl sm:text-2xl text-[#f3e5c8] transition-colors">
+            Ver Keycaps
+          </h2>
+        </a>
+      </section>
+
+      <section class="parchment-row-panel p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          <a href="catalogo.html" class="placeholder-slot flex flex-col items-center text-center">
+            <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
+              <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
+                <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span class="text-[10px] uppercase tracking-wider text-amber-200/60 font-mono">Placeholder</span>
+              </div>
+            </div>
+            <p class="placeholder-label font-cinzel font-bold text-base sm:text-lg text-[#f3e5c8] transition-colors">-Nuevo-</p>
+          </a>
+
+          <a href="catalogo.html" class="placeholder-slot flex flex-col items-center text-center">
+            <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
+              <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
+                <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span class="text-[10px] uppercase tracking-wider text-amber-200/60 font-mono">Placeholder</span>
+              </div>
+            </div>
+            <p class="placeholder-label font-cinzel font-bold text-base sm:text-lg text-[#f3e5c8] transition-colors">-Popular-</p>
+          </a>
+
+          <a href="catalogo.html" class="placeholder-slot flex flex-col items-center text-center">
+            <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
+              <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
+                <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span class="text-[10px] uppercase tracking-wider text-amber-200/60 font-mono">Placeholder</span>
+              </div>
+            </div>
+            <p class="placeholder-label font-cinzel font-bold text-base sm:text-lg text-[#f3e5c8] transition-colors">-Proximamente</p>
+          </a>
         </div>
       </section>
-    </div>
+    </main>
+
+    <!-- FRAME CENTRAL: Forjacn.jpg CON "Forjamos tus ideas" Y BOTÓN "Hablemos en Discord" -->
+    <section class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8" aria-label="Forjamos tus ideas">
+      <span class="rivet top-2.5 left-2.5"></span>
+      <span class="rivet top-2.5 right-2.5"></span>
+      <span class="rivet bottom-2.5 left-2.5"></span>
+      <span class="rivet bottom-2.5 right-2.5"></span>
+
+      <div class="forjacn-hero-frame">
+        <img
+          src="Forjacn.jpg"
+          alt="Forjamos tus ideas"
+          class="forjacn-hero-img"
+        />
+        <div class="forjacn-hero-overlay">
+          <h2 class="forjacn-hero-title">Forjamos tus ideas</h2>
+          <a
+            href="https://discord.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="discord-cta-btn"
+          >
+            Hablemos en Discord
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAME: GALERÍA DE VIDEOS E IMÁGENES (20% / 80%) -->
+    <section class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8" aria-label="Galería de videos y registros de la forja">
+      <span class="rivet top-2.5 left-2.5"></span>
+      <span class="rivet top-2.5 right-2.5"></span>
+      <span class="rivet bottom-2.5 left-2.5"></span>
+      <span class="rivet bottom-2.5 right-2.5"></span>
+
+      <div class="media-split-layout">
+        <div class="media-left-col parchment-row-panel p-3.5 flex flex-col justify-between">
+          <div class="media-slot-card flex flex-col items-center text-center">
+            <div class="product-portrait-frame w-full aspect-square flex items-center justify-center relative">
+              <div class="flex flex-col items-center justify-center text-amber-200/80 p-2">
+                <svg class="w-9 h-9 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+            <p class="media-slot-label font-cinzel font-bold text-sm sm:text-base text-[#f3e5c8] mt-2.5 transition-colors">Video 1</p>
+          </div>
+        </div>
+
+        <div class="media-right-col parchment-row-panel p-3.5 flex flex-col justify-between">
+          <div id="forge-media-carousel" class="forge-carousel-track"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <script>
-    // =========================================================================
-    // CONFIGURACIÓN: Cantidad de productos a mostrar en el catálogo (1 a 12)
-    // =========================================================================
-    const CANTIDAD_PRODUCTOS_MOSTRAR = 3;
+  <!-- PIE DE PÁGINA EN BARRA HORIZONTAL COMPLETA (SIN FRAME) -->
+  <footer class="full-width-forge-footer px-4 sm:px-8 py-7" aria-label="Pie de página de La Forja Isekai">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+        <button type="button" onclick="toggleFooterInfo('quienes')" class="footer-link-title">Quiénes somos</button>
+        <button type="button" onclick="toggleFooterInfo('reembolso')" class="footer-link-title">Política de reembolso</button>
+        <button type="button" onclick="toggleFooterInfo('faq')" class="footer-link-title">FAQ</button>
+        <button type="button" onclick="toggleFooterInfo('contacto')" class="footer-link-title">Contacto</button>
+      </div>
 
-    // =========================================================================
-    // CONFIGURACIÓN DE MONEDAS (Base de precios en USD)
-    // =========================================================================
+      <div id="footer-info-panel" class="hidden mt-5 p-4 rounded-lg bg-black/55 border border-amber-800/40 text-center text-xs sm:text-sm text-amber-100/90 max-w-2xl mx-auto"></div>
+
+      <div class="mt-6 pt-5 border-t border-amber-900/35 flex flex-col items-center justify-center gap-3 text-center">
+        <img
+          src="Logo.png"
+          alt="Logo La Forja Isekai"
+          class="h-12 sm:h-14 w-auto object-contain mix-blend-lighten opacity-90"
+        />
+        <p class="font-cinzel text-xs sm:text-sm tracking-wider text-amber-200/80">
+          © 2026 La Forja Isekai
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FOOTER_DETAILS = {
+      quienes: '<strong>Quiénes somos:</strong> Taller artesanal de keycaps y reliquias esculpidas a mano inspiradas en mundos de fantasía.',
+      reembolso: '<strong>Política de reembolso:</strong> Revisamos cualquier incidencia o daño de envío dentro de los primeros 7 días tras recibir tu pedido.',
+      faq: '<strong>FAQ:</strong> Nuestras piezas son compatibles con switches mecánicos estilo MX (+) y se fabrican en lotes artesanales.',
+      contacto: '<strong>Contacto:</strong> Escríbenos a <strong>contacto@laforjaisekai.cl</strong> o contáctanos por Discord e Instagram.'
+    };
+    let activeFooterKey = null;
+
+    function toggleFooterInfo(key) {
+      const panel = document.getElementById('footer-info-panel');
+      if (activeFooterKey === key && !panel.classList.contains('hidden')) {
+        panel.classList.add('hidden');
+        activeFooterKey = null;
+        return;
+      }
+      activeFooterKey = key;
+      panel.innerHTML = FOOTER_DETAILS[key] || '';
+      panel.classList.remove('hidden');
+    }
+
+    const INSTAGRAM_USERNAME = 'laforjaisekai';
     let currentCurrency = 'USD';
     const EXCHANGE_RATES = {
       USD: { rate: 1, symbol: '$', suffix: ' USD', decimals: 0 },
@@ -490,10 +648,8 @@
     function formatPrice(usdAmount) {
       const cfg = EXCHANGE_RATES[currentCurrency] || EXCHANGE_RATES.USD;
       const converted = usdAmount * cfg.rate;
-
       if (currentCurrency === 'CLP') {
-        const rounded = Math.round(converted / 100) * 100;
-        return `${cfg.symbol}${rounded.toLocaleString('es-CL')}${cfg.suffix}`;
+        return `${cfg.symbol}${(Math.round(converted / 100) * 100).toLocaleString('es-CL')}${cfg.suffix}`;
       }
       if (currentCurrency === 'EUR') {
         return `${cfg.symbol}${converted.toFixed(cfg.decimals)}${cfg.suffix}`;
@@ -502,410 +658,89 @@
     }
 
     const PRODUCTS = [
-      {
-        id: 'slime-cambiaformas',
-        sku: 'LFI-001',
-        name: 'Slime Cambiaformas',
-        subtitle: 'Criatura Gelatinosa de Rango S',
-        price: 25,
-        imageFile: 'Product 1.png',
-        rarity: 'Épico',
-        rarityClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
-        lore: 'Un misterioso slime púrpura capaz de adoptar la forma de cualquier tecla de tu inventario. Su sonrisa serena y su acabado satinado aterciopelado alivian la tensión tras largas incursiones.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina mate sedosa de alta densidad',
-          profile: 'Esculpido Ergonómico (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'garra-oso-pardo',
-        sku: 'LFI-002',
-        name: 'Garra de Oso Pardo',
-        subtitle: 'Fuerza del Guardián de la Montaña',
-        price: 25,
-        imageFile: 'Product 2.png',
-        rarity: 'Raro',
-        rarityClass: 'bg-sky-950/80 text-sky-300 border-sky-500/50',
-        lore: 'Forjada en honor al gran oso pardo de las cumbres rocosas. Sus garras aceradas y su pelaje castaño esculpido pelo a pelo otorgan presencia y firmeza en cada pulsación crítica.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina artesanal con sombreado multicapa',
-          profile: 'Esculpido Alto (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'garra-lobo-gris',
-        sku: 'LFI-003',
-        name: 'Garra de Lobo Gris',
-        subtitle: 'Tótem de los Bosques del Norte',
-        price: 25,
-        imageFile: 'Product 3.png',
-        rarity: 'Raro',
-        rarityClass: 'bg-sky-950/80 text-sky-300 border-sky-500/50',
-        lore: 'Tallada a imagen de los lobos huargo de las estepas heladas. Su pelaje gris texturizado y sus almohadillas rosadas suaves ofrecen un tacto inconfundible en la tecla Escape.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina polimérica texturizada pintada a mano',
-          profile: 'Esculpido Alto (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'pocion-de-mana',
-        sku: 'LFI-004',
-        name: 'Poción de Maná',
-        subtitle: 'Elixir Azul de Restauración Arcana',
-        price: 30,
-        imageFile: 'Product 4.png',
-        rarity: 'Épico',
-        rarityClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
-        lore: 'Destilada con esencia de cristales azules y sellada con corcho natural. Su núcleo translúcido deja pasar la retroiluminación de tu teclado como una verdadera mesa de alquimia.',
-        specs: {
-          compat: 'Switches Cherry MX (Compatible con LED/RGB)',
-          material: 'Resina cristalina translúcida + corcho real',
-          profile: 'Frasco Alquímico (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'dragon-carmesi',
-        sku: 'LFI-005',
-        name: 'Dragón Carmesí',
-        subtitle: 'Aliento del Wyrm Ancestral',
-        price: 35,
-        imageFile: 'Product 5.png',
-        rarity: 'Legendario',
-        rarityClass: 'bg-amber-950/80 text-amber-300 border-amber-500/60',
-        lore: 'Cada escama carmesí y cada cuerno dorado han sido esculpidos con precisión milimétrica. Una pieza digna de comandantes de gremio que buscan imponer respeto en su teclado.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina de ultra detalle con pigmentos metálicos',
-          profile: 'Esculpido Maestro (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'runa-ancestral',
-        sku: 'LFI-006',
-        name: 'Runa Ancestral',
-        subtitle: 'Piedra Grabada del Primer Reino',
-        price: 28,
-        imageFile: 'Product 6.png',
-        rarity: 'Épico',
-        rarityClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
-        lore: 'Fragmento de monolito rúnico imbuido en energía dorada. El glifo central resplandece intensamente sobre su roca translúcida ambarina, canalizando magia antigua bajo tus dedos.',
-        specs: {
-          compat: 'Switches Cherry MX (Optimizado para luz inferior)',
-          material: 'Resina mineral translúcida con núcleo luminoso',
-          profile: 'Monolito Biselado (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'slime-del-bosque',
-        sku: 'LFI-007',
-        name: 'Slime del Bosque',
-        subtitle: 'Espíritu Amistoso del Claro Esmeralda',
-        price: 25,
-        imageFile: 'Product 7.png',
-        rarity: 'Común',
-        rarityClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50',
-        lore: 'Nacido entre el musgo húmedo y los brotes primaverales del bosque encantado. Lleva con orgullo un pequeño brote de dos hojas sobre su cabeza gelatinosa color jade.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina esmeralda brillante con acabado vítreo',
-          profile: 'Esculpido Suave (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'martillo-del-herrero',
-        sku: 'LFI-008',
-        name: 'Martillo del Herrero',
-        subtitle: 'Emblema Oficial de La Forja Isekai',
-        price: 35,
-        imageFile: 'Product 8.png',
-        rarity: 'Legendario',
-        rarityClass: 'bg-amber-950/80 text-amber-300 border-amber-500/60',
-        lore: 'Nuestra pieza insignia: un yunque enano en miniatura coronado por el martillo rúnico de La Forja Isekai. Representa la maestría artesanal de nuestro taller.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina compuesta acabado hierro forjado y bronce',
-          profile: 'Esculpido de Colección (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'reliquia-forja-09',
-        sku: 'LFI-009',
-        name: 'Reliquia Arcana IX',
-        subtitle: 'Edición Artesanal de la Forja',
-        price: 28,
-        imageFile: 'Product 9.png',
-        rarity: 'Raro',
-        rarityClass: 'bg-sky-950/80 text-sky-300 border-sky-500/50',
-        lore: 'Pieza moldeada en resina sólida de alta precisión y acabada a mano en el taller de La Forja Isekai para coleccionistas de teclados mecánicos.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina poliuretánica sólida con sellado mate',
-          profile: 'Esculpido Artesanal (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'reliquia-forja-10',
-        sku: 'LFI-010',
-        name: 'Reliquia Arcana X',
-        subtitle: 'Edición Artesanal de la Forja',
-        price: 30,
-        imageFile: 'Product 10.png',
-        rarity: 'Épico',
-        rarityClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
-        lore: 'Forjada en pequeños lotes numerados. Cada detalle en relieve ha sido trabajado cuidadosamente para resistir el uso diario sin perder definición.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina artesanal pintada a mano',
-          profile: 'Esculpido Artesanal (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'reliquia-forja-11',
-        sku: 'LFI-011',
-        name: 'Reliquia Arcana XI',
-        subtitle: 'Edición Artesanal de la Forja',
-        price: 30,
-        imageFile: 'Product 11.png',
-        rarity: 'Épico',
-        rarityClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
-        lore: 'Diseñada para coronar la tecla Escape o la fila de funciones con una silueta única inspirada en mundos de fantasía.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina artesanal con acabado protector',
-          profile: 'Esculpido Artesanal (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      },
-      {
-        id: 'reliquia-forja-12',
-        sku: 'LFI-012',
-        name: 'Reliquia Arcana XII',
-        subtitle: 'Edición Especial de Colección',
-        price: 35,
-        imageFile: 'Product 12.png',
-        rarity: 'Legendario',
-        rarityClass: 'bg-amber-950/80 text-amber-300 border-amber-500/60',
-        lore: 'Pieza maestra de cierre de colección, fundida a presión para lograr una superficie impecable y un encaje firme en el vástago.',
-        specs: {
-          compat: 'Switches Cherry MX, Gateron y clones (+)',
-          material: 'Resina de alta densidad y pigmentos seleccionados',
-          profile: 'Esculpido de Colección (Fila R1 / Esc)',
-          base: 'Posavasos de piedra pizarra natural incluido'
-        }
-      }
+      { id: 'producto-1', sku: 'LFI-001', name: 'Producto 1', price: 25 },
+      { id: 'producto-2', sku: 'LFI-002', name: 'Producto 2', price: 25 },
+      { id: 'producto-3', sku: 'LFI-003', name: 'Producto 3', price: 25 }
     ];
 
-    // Lista filtrada según CANTIDAD_PRODUCTOS_MOSTRAR
-    const VISIBLE_PRODUCTS = PRODUCTS.filter((_, index) => index < CANTIDAD_PRODUCTOS_MOSTRAR);
+    let quoteCart = [];
+    const quoteDrawer = document.getElementById('quote-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartBadge = document.getElementById('cart-badge');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartTotalDisplay = document.getElementById('cart-total-display');
+    const sendIgQuoteBtn = document.getElementById('send-ig-quote-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
 
-    function renderFallbackSVG() {
-      return `
-        <svg viewBox="0 0 260 260" class="w-full h-full block select-none">
-          <rect width="260" height="260" fill="#3a2216" />
-          <polygon points="130,82 230,136 130,202 30,136" fill="#25272b" stroke="#4d5159" stroke-width="1.5" />
-          <circle cx="130" cy="124" r="34" fill="#0ea5e9" stroke="#93c5fd" stroke-width="2" />
-        </svg>
-      `;
+    function openQuoteDrawer() {
+      copyFeedback.classList.add('hidden');
+      cartBackdrop.classList.remove('hidden');
+      quoteDrawer.classList.remove('translate-x-full');
     }
 
-    function renderProductMedia(product) {
-      return `
-        <img
-          src="${product.imageFile}"
-          alt="${product.name}"
-          class="product-photo-crop select-none"
-          onerror="this.parentElement.innerHTML = renderFallbackSVG();"
-        />
-      `;
+    function closeQuoteDrawer() {
+      cartBackdrop.classList.add('hidden');
+      quoteDrawer.classList.add('translate-x-full');
     }
 
-    let currentProductIndex = 0;
+    function updateQuoteQty(productId, delta) {
+      const idx = quoteCart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      quoteCart[idx].qty += delta;
+      if (quoteCart[idx].qty <= 0) quoteCart.splice(idx, 1);
+      renderQuoteCart();
+    }
 
-    const catalogView = document.getElementById('catalog-view');
-    const detailView = document.getElementById('detail-view');
-    const gridRow1 = document.getElementById('grid-row-1');
-    const gridRow2 = document.getElementById('grid-row-2');
-    const gridRow3 = document.getElementById('grid-row-3');
-    const panelRow1 = document.getElementById('panel-row-1');
-    const panelRow2 = document.getElementById('panel-row-2');
-    const panelRow3 = document.getElementById('panel-row-3');
+    function renderQuoteCart() {
+      const totalItems = quoteCart.reduce((acc, item) => acc + item.qty, 0);
+      cartBadge.textContent = totalItems;
+      if (quoteCart.length === 0) {
+        cartItemsContainer.innerHTML = `<div class="text-center py-12 text-stone-400 text-sm space-y-2"><p class="text-2xl">⚒️</p><p>Tu pergamino de cotización está vacío.</p></div>`;
+        cartTotalDisplay.textContent = formatPrice(0);
+        sendIgQuoteBtn.disabled = true;
+        return;
+      }
+      sendIgQuoteBtn.disabled = false;
+      let totalUsd = 0;
+      cartItemsContainer.innerHTML = quoteCart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return '';
+        const subtotalUsd = product.price * item.qty;
+        totalUsd += subtotalUsd;
+        return `<div class="bg-stone-950/80 border border-amber-900/40 rounded-lg p-3 flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><h4 class="font-cinzel font-bold text-sm text-amber-200 truncate">${product.name}</h4><p class="text-xs text-amber-100/80 mt-0.5">${formatPrice(subtotalUsd)}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="updateQuoteQty('${product.id}', -1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">-</button><span class="w-6 text-center text-xs font-bold text-amber-100">${item.qty}</span><button type="button" onclick="updateQuoteQty('${product.id}', 1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">+</button></div></div>`;
+      }).join('');
+      cartTotalDisplay.textContent = formatPrice(totalUsd);
+    }
 
-    function renderCatalogGrid() {
-      gridRow1.innerHTML = '';
-      gridRow2.innerHTML = '';
-      gridRow3.innerHTML = '';
+    document.getElementById('open-cart-btn').addEventListener('click', openQuoteDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeQuoteDrawer);
+    cartBackdrop.addEventListener('click', closeQuoteDrawer);
+    document.getElementById('clear-cart-btn').addEventListener('click', () => { quoteCart = []; renderQuoteCart(); });
+    document.getElementById('currency-selector').addEventListener('change', (e) => { currentCurrency = e.target.value; renderQuoteCart(); });
 
-      PRODUCTS.forEach((product, index) => {
-        if (index >= CANTIDAD_PRODUCTOS_MOSTRAR) return;
-
-        const formattedPrice = formatPrice(product.price);
-
-        const card = document.createElement('article');
-        card.className = 'product-card group cursor-pointer flex flex-col items-center text-center focus:outline-none';
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `Ver detalles de ${product.name}, precio ${formattedPrice}`);
-
-        card.innerHTML = `
-          <div class="product-portrait-frame w-full aspect-square mb-3.5">
-            ${renderProductMedia(product)}
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent py-2 px-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-              <span class="text-[11px] font-semibold tracking-wider uppercase text-amber-300">
-                🔍 Inspeccionar Reliquia
-              </span>
+    function renderMediaCarousel() {
+      const track = document.getElementById('forge-media-carousel');
+      if (!track) return;
+      const items = [
+        { label: 'Video 2', type: 'video' }, { label: 'Video 3', type: 'video' },
+        { label: 'Video 4', type: 'image' }, { label: 'Video 5', type: 'video' },
+        { label: 'Video 6', type: 'image' }, { label: 'Video 7', type: 'video' },
+        { label: 'Video 8', type: 'image' }, { label: 'Video 9', type: 'video' }
+      ];
+      track.innerHTML = items.map(item => `
+        <article class="carousel-media-item media-slot-card flex flex-col items-center text-center cursor-pointer">
+          <div class="product-portrait-frame w-full aspect-square flex items-center justify-center relative">
+            <div class="flex flex-col items-center justify-center text-amber-200/80 p-2">
+              ${item.type === 'video'
+                ? `<svg class="w-9 h-9 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>`
+                : `<svg class="w-8 h-8 text-amber-300/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>`
+              }
             </div>
           </div>
-          <h2 class="product-title-text font-cinzel font-bold text-base sm:text-[1.15rem] leading-snug text-[#f3e5c8] transition-colors duration-200 px-1">
-            ${product.name}
-          </h2>
-          <p class="font-cinzel font-bold text-xl sm:text-2xl text-[#f7ebd2] mt-1 tracking-wide">
-            ${formattedPrice}
-          </p>
-        `;
-
-        card.addEventListener('click', () => openProductDetail(index));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openProductDetail(index);
-          }
-        });
-
-        if (index < 4) {
-          gridRow1.appendChild(card);
-        } else if (index < 8) {
-          gridRow2.appendChild(card);
-        } else {
-          gridRow3.appendChild(card);
-        }
-      });
-
-      panelRow1.classList.toggle('hidden', CANTIDAD_PRODUCTOS_MOSTRAR <= 0);
-      panelRow2.classList.toggle('hidden', CANTIDAD_PRODUCTOS_MOSTRAR <= 4);
-      panelRow3.classList.toggle('hidden', CANTIDAD_PRODUCTOS_MOSTRAR <= 8);
+          <p class="media-slot-label font-cinzel font-bold text-sm sm:text-base text-[#f3e5c8] mt-2.5 transition-colors">${item.label}</p>
+        </article>
+      `).join('');
     }
-
-    function openProductDetail(index, updateHash = true) {
-      if (index < 0 || index >= VISIBLE_PRODUCTS.length) return;
-
-      currentProductIndex = index;
-      const product = VISIBLE_PRODUCTS[index];
-
-      document.getElementById('breadcrumb-name').textContent = product.name;
-      document.getElementById('detail-sku').textContent = product.sku;
-      document.getElementById('detail-title').textContent = product.name;
-      document.getElementById('detail-subtitle').textContent = product.subtitle;
-      document.getElementById('detail-price').textContent = formatPrice(product.price);
-      document.getElementById('detail-lore').textContent = product.lore;
-
-      const rarityBadge = document.getElementById('detail-rarity');
-      rarityBadge.textContent = product.rarity;
-      rarityBadge.className = `px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${product.rarityClass}`;
-
-      document.getElementById('detail-spec-compat').textContent = product.specs.compat;
-      document.getElementById('detail-spec-material').textContent = product.specs.material;
-      document.getElementById('detail-spec-profile').textContent = product.specs.profile;
-      document.getElementById('detail-spec-base').textContent = product.specs.base;
-
-      const artworkBox = document.getElementById('detail-artwork-box');
-      artworkBox.innerHTML = renderProductMedia(product);
-      artworkBox.classList.remove('runic-aura');
-
-      catalogView.classList.add('hidden');
-      detailView.classList.remove('hidden');
-
-      detailView.classList.remove('view-animate');
-      void detailView.offsetWidth;
-      detailView.classList.add('view-animate');
-
-      if (updateHash) {
-        history.pushState({ productId: product.id }, '', `#producto/${product.id}`);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function backToCatalog(updateHash = true) {
-      detailView.classList.add('hidden');
-      catalogView.classList.remove('hidden');
-
-      catalogView.classList.remove('view-animate');
-      void catalogView.offsetWidth;
-      catalogView.classList.add('view-animate');
-
-      if (updateHash) {
-        history.pushState({}, '', window.location.pathname + window.location.search);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Cambio dinámico de moneda (USD, EUR, CLP)
-    document.getElementById('currency-selector').addEventListener('change', (e) => {
-      currentCurrency = e.target.value;
-      renderCatalogGrid();
-      if (!detailView.classList.contains('hidden') && VISIBLE_PRODUCTS[currentProductIndex]) {
-        document.getElementById('detail-price').textContent = formatPrice(VISIBLE_PRODUCTS[currentProductIndex].price);
-      }
-    });
-
-    window.addEventListener('popstate', () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#producto/')) {
-        const slug = hash.replace('#producto/', '');
-        const idx = VISIBLE_PRODUCTS.findIndex(p => p.id === slug);
-        if (idx !== -1) {
-          openProductDetail(idx, false);
-          return;
-        }
-      }
-      backToCatalog(false);
-    });
-
-    document.getElementById('back-to-catalog-top').addEventListener('click', () => backToCatalog(true));
-    document.getElementById('back-to-catalog-bottom').addEventListener('click', () => backToCatalog(true));
-    document.getElementById('brand-header').addEventListener('click', () => backToCatalog(true));
-
-    document.getElementById('prev-product-btn').addEventListener('click', () => {
-      if (VISIBLE_PRODUCTS.length === 0) return;
-      const prevIdx = (currentProductIndex - 1 + VISIBLE_PRODUCTS.length) % VISIBLE_PRODUCTS.length;
-      openProductDetail(prevIdx, true);
-    });
-
-    document.getElementById('next-product-btn').addEventListener('click', () => {
-      if (VISIBLE_PRODUCTS.length === 0) return;
-      const nextIdx = (currentProductIndex + 1) % VISIBLE_PRODUCTS.length;
-      openProductDetail(nextIdx, true);
-    });
-
-    const detailArtworkBox = document.getElementById('detail-artwork-box');
-    const lightForgeBtn = document.getElementById('light-forge-btn');
-    const lightRunicBtn = document.getElementById('light-runic-btn');
-
-    lightForgeBtn.addEventListener('click', () => {
-      detailArtworkBox.classList.remove('runic-aura');
-      lightForgeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/70 bg-amber-500/20 text-amber-200 cursor-pointer transition';
-      lightRunicBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-600 bg-stone-900/70 text-stone-300 hover:border-sky-400 hover:text-sky-200 cursor-pointer transition';
-    });
-
-    lightRunicBtn.addEventListener('click', () => {
-      detailArtworkBox.classList.add('runic-aura');
-      lightRunicBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-sky-400 bg-sky-500/20 text-sky-200 cursor-pointer transition';
-      lightForgeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-600 bg-stone-900/70 text-stone-300 hover:border-amber-400 hover:text-amber-200 cursor-pointer transition';
-    });
 
     function createForgeSparks() {
       const container = document.getElementById('sparks-container');
@@ -921,16 +756,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderCatalogGrid();
+      renderMediaCarousel();
+      renderQuoteCart();
       createForgeSparks();
-
-      if (window.location.hash.startsWith('#producto/')) {
-        const slug = window.location.hash.replace('#producto/', '');
-        const idx = VISIBLE_PRODUCTS.findIndex(p => p.id === slug);
-        if (idx !== -1) {
-          openProductDetail(idx, false);
-        }
-      }
     });
   </script>
 </body>
