@@ -1,9 +1,9 @@
 Categoria: Clicker
 Nombre: Clicker Logo
 Precio: 5900
-SKU: LF-Cl03
+SKU: LF-CL01
 Descripcion: Keycap artesanal esculpida a mano con acabado brillante y encaje MX (+).
 Material: Resina artesanal y acabado protector
 Medidas: Aprox. 42 x 21 x 14 mm
 MercadoLibre: https://www.mercadolibre.cl
-Imagenes: Product 4.png, Imagen 2.png
+Imagenes: ClickerBase01.png, Clicker Base 2.png, Clicker Base 3.png , Clicker Base 4.png
