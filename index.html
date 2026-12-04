@@ -50,6 +50,26 @@
       backdrop-filter: blur(4px);
     }
 
+    .forge-breadcrumb-bar {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(22, 15, 11, 0.92) 0%, rgba(14, 10, 7, 0.95) 100%);
+      border-bottom: 1px solid rgba(154, 107, 38, 0.3);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .breadcrumb-link {
+      color: #e5b96c;
+      text-decoration: none;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .breadcrumb-link:hover {
+      color: #fde68a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .currency-select {
       background-color: #1c1511;
       border: 1px solid #6c5a4c;
@@ -144,8 +164,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.68);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card {
+      cursor: pointer;
     }
 
     .product-card:hover .product-portrait-frame {
@@ -158,7 +181,7 @@
     }
 
     .product-card:hover .product-photo-crop {
-      transform: scale(1.75);
+      transform: scale(1.06);
     }
 
     .product-card:hover .product-title-text {
@@ -183,7 +206,26 @@
       text-shadow: 0 0 12px rgba(245, 185, 66, 0.4);
     }
 
-    /* Frame central Forjacn.jpg */
+    .category-pill {
+      background: linear-gradient(180deg, #251c17 0%, #17110e 100%);
+      border: 1px solid #5c4b3f;
+      color: #e5d2b0;
+      transition: all 0.2s ease;
+    }
+
+    .category-pill:hover {
+      border-color: #d99b38;
+      color: #fff3d1;
+    }
+
+    .category-pill.active {
+      background: linear-gradient(180deg, #d99b38 0%, #9a6419 100%);
+      border-color: #fde68a;
+      color: #140d07;
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(217, 155, 56, 0.35);
+    }
+
     .forjacn-hero-frame {
       position: relative;
       width: 100%;
@@ -342,6 +384,11 @@
       transition: all 0.2s ease;
     }
 
+    .forge-btn-primary:hover {
+      background: linear-gradient(180deg, #eab04e 0%, #ad721e 100%);
+      transform: translateY(-1px);
+    }
+
     .forge-btn-secondary {
       background: linear-gradient(180deg, #2d2520 0%, #1d1714 100%);
       border: 1px solid #6c5a4c;
@@ -355,7 +402,20 @@
       color: #fff3d1;
     }
 
-    /* Pie de página en barra horizontal completa (sin frame) */
+    .mercadolibre-btn {
+      background: linear-gradient(180deg, #ffe600 0%, #e0c500 100%);
+      border: 1px solid #fff59d;
+      color: #1a1600;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(255, 230, 0, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .mercadolibre-btn:hover {
+      background: linear-gradient(180deg, #fff04d 0%, #ebd000 100%);
+      transform: translateY(-1px);
+    }
+
     .full-width-forge-footer {
       width: 100%;
       margin-top: 24px;
@@ -396,7 +456,7 @@
 </head>
 <body class="min-h-screen overflow-x-hidden flex flex-col">
 
-  <!-- FRANJA SUPERIOR (IGUAL EN INICIO Y CATÁLOGO) -->
+  <!-- FRANJA SUPERIOR -->
   <nav class="forge-top-bar w-full sticky top-0 z-30 px-3 sm:px-6 py-2">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="hidden md:block w-36"></div>
@@ -428,20 +488,20 @@
       <div class="flex items-center gap-2 ml-auto md:ml-0">
         <label for="currency-selector" class="sr-only">Seleccionar moneda</label>
         <select id="currency-selector" class="currency-select rounded-md px-2.5 py-1 text-xs font-semibold cursor-pointer">
+          <option value="CLP">CL $ CLP</option>
           <option value="USD">US $ USD</option>
           <option value="EUR">EU € EUR</option>
-          <option value="CLP">CL $ CLP</option>
         </select>
 
-        <button id="open-cart-btn" type="button" class="forge-btn-secondary rounded-md px-2.5 py-1 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Ver lista de cotización">
-          <span>📜 Cotizar</span>
+        <button id="open-cart-btn" type="button" class="forge-btn-secondary rounded-md px-2.5 py-1 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Ver carro">
+          <span>🛒 Carro</span>
           <span id="cart-badge" class="bg-amber-400 text-stone-950 font-bold text-[11px] px-1.5 py-0.2 rounded-full">0</span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- BARRA HORIZONTAL EXTERIOR: SOLO LOGO (VUELVE A INICIO) -->
+  <!-- BARRA HORIZONTAL EXTERIOR: SOLO LOGO -->
   <header class="brand-horizontal-banner w-full py-3 sm:py-4 px-4 select-none group relative z-20">
     <a href="#inicio" onclick="event.preventDefault(); navigateTo('home');" class="max-w-6xl mx-auto flex items-center justify-center">
       <img
@@ -452,18 +512,23 @@
     </a>
   </header>
 
-  <!-- PANEL LATERAL: CARRO DE COTIZACIÓN -->
+  <!-- BARRA NAVEGADOR (BREADCRUMB) BAJO EL LOGO -->
+  <div id="forge-breadcrumb-bar" class="forge-breadcrumb-bar hidden w-full px-4 sm:px-8 py-2.5 relative z-20" aria-label="Ruta de navegación">
+    <div id="forge-breadcrumb-trail" class="max-w-4xl mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-amber-100/80"></div>
+  </div>
+
+  <!-- PANEL LATERAL: CARRO -->
   <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-40 hidden transition-opacity"></div>
 
   <aside
     id="quote-drawer"
     class="fixed top-0 right-0 h-full w-full max-w-md bg-[#16100c] border-l-2 border-amber-700/60 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
-    aria-label="Lista de cotización"
+    aria-label="Carro de compras"
   >
     <div class="p-4 sm:p-5 border-b border-amber-900/50 flex items-center justify-between bg-[#110c09]">
       <div>
-        <h2 class="font-cinzel font-bold text-lg sm:text-xl gold-metallic-text">📜 Pergamino de Cotización</h2>
-        <p class="text-xs text-amber-200/70">Prepara tu pedido y envíalo por Instagram DM</p>
+        <h2 class="font-cinzel font-bold text-lg sm:text-xl gold-metallic-text">🛒 Carro de la Forja</h2>
+        <p class="text-xs text-amber-200/70">Revisa tus piezas y envíalas por Instagram DM</p>
       </div>
       <button id="close-cart-btn" type="button" class="forge-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" aria-label="Cerrar panel">✕</button>
     </div>
@@ -473,7 +538,7 @@
     <div class="p-4 sm:p-5 border-t border-amber-900/50 bg-[#110c09] space-y-3">
       <div class="flex items-center justify-between text-sm">
         <span class="text-stone-300">Total estimado:</span>
-        <span id="cart-total-display" class="font-cinzel font-bold text-xl sm:text-2xl text-amber-300">$0 USD</span>
+        <span id="cart-total-display" class="font-cinzel font-bold text-xl sm:text-2xl text-amber-300">$0 CLP</span>
       </div>
 
       <p id="copy-feedback" class="hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 rounded-lg p-2.5 text-center">
@@ -481,7 +546,7 @@
       </p>
 
       <button id="send-ig-quote-btn" type="button" class="forge-btn-primary w-full py-3 px-4 rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
-        <span>Cotizar por Instagram DM</span>
+        <span>Enviar carro por Instagram DM</span>
       </button>
 
       <div class="flex items-center justify-between gap-2">
@@ -500,16 +565,14 @@
          VISTA 1: INICIO (#inicio)
          ========================================== -->
     <div id="view-home" class="view-animate space-y-6 sm:space-y-8">
-      <!-- FRAME 1: DIVIDIDO VERTICALMENTE -->
       <main class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8 flex flex-col gap-6">
         <span class="rivet top-2.5 left-2.5"></span>
         <span class="rivet top-2.5 right-2.5"></span>
         <span class="rivet bottom-2.5 left-2.5"></span>
         <span class="rivet bottom-2.5 right-2.5"></span>
 
-        <!-- MITAD SUPERIOR: Link interno a Catálogo con imagen placeholder y texto "Ver Keycaps" -->
         <section class="parchment-row-panel p-4 sm:p-5">
-          <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog');" class="placeholder-slot flex flex-col items-center text-center max-w-md mx-auto block">
+          <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog', null, 'Todos');" class="placeholder-slot flex flex-col items-center text-center max-w-md mx-auto block">
             <div class="product-portrait-frame w-full h-44 sm:h-52 flex items-center justify-center mb-3.5">
               <div class="flex flex-col items-center justify-center text-amber-200/75 gap-2">
                 <svg class="w-11 h-11 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -526,10 +589,9 @@
           </a>
         </section>
 
-        <!-- MITAD INFERIOR: Dividida en 3 (-Nuevo-, -Popular-, -Proximamente) -->
         <section class="parchment-row-panel p-4 sm:p-5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog');" class="placeholder-slot flex flex-col items-center text-center">
+            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog', null, 'Todos');" class="placeholder-slot flex flex-col items-center text-center">
               <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
                 <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
                   <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -543,7 +605,7 @@
               <p class="placeholder-label font-cinzel font-bold text-base sm:text-lg text-[#f3e5c8] transition-colors">-Nuevo-</p>
             </a>
 
-            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog');" class="placeholder-slot flex flex-col items-center text-center">
+            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog', null, 'Todos');" class="placeholder-slot flex flex-col items-center text-center">
               <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
                 <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
                   <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -557,7 +619,7 @@
               <p class="placeholder-label font-cinzel font-bold text-base sm:text-lg text-[#f3e5c8] transition-colors">-Popular-</p>
             </a>
 
-            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog');" class="placeholder-slot flex flex-col items-center text-center">
+            <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog', null, 'Todos');" class="placeholder-slot flex flex-col items-center text-center">
               <div class="product-portrait-frame w-full aspect-square flex items-center justify-center mb-3">
                 <div class="flex flex-col items-center justify-center text-amber-200/75 gap-1.5">
                   <svg class="w-9 h-9 text-amber-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -574,7 +636,7 @@
         </section>
       </main>
 
-      <!-- FRAME CENTRAL: Forjacn.jpg CON "Forjamos tus ideas" Y BOTÓN "Hablemos en Discord" -->
+      <!-- FRAME CENTRAL: Forjacn.jpg -->
       <section class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8" aria-label="Forjamos tus ideas">
         <span class="rivet top-2.5 left-2.5"></span>
         <span class="rivet top-2.5 right-2.5"></span>
@@ -601,7 +663,7 @@
         </div>
       </section>
 
-      <!-- FRAME: GALERÍA DE VIDEOS E IMÁGENES (20% / 80%) -->
+      <!-- FRAME: GALERÍA DE VIDEOS E IMÁGENES -->
       <section class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8" aria-label="Galería de videos y registros de la forja">
         <span class="rivet top-2.5 left-2.5"></span>
         <span class="rivet top-2.5 right-2.5"></span>
@@ -639,34 +701,49 @@
         <span class="rivet bottom-2.5 left-2.5"></span>
         <span class="rivet bottom-2.5 right-2.5"></span>
 
-        <div class="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onclick="navigateTo('home')"
-            class="forge-btn-secondary px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            ← Volver al inicio
+        <!-- SELECTOR DE CATEGORÍAS: Todos, Keycaps, Clickers, Otros -->
+        <div class="parchment-row-panel p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" data-category="Todos" onclick="selectCategory('Todos')" class="category-pill active px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            Todos
           </button>
-          <h1 class="font-cinzel font-bold text-lg sm:text-2xl gold-metallic-text">
-            Catálogo de Keycaps
-          </h1>
-          <div class="w-24 hidden sm:block"></div>
+          <button type="button" data-category="Keycaps" onclick="selectCategory('Keycaps')" class="category-pill px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            Keycaps
+          </button>
+          <button type="button" data-category="Clickers" onclick="selectCategory('Clickers')" class="category-pill px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            Clickers
+          </button>
+          <button type="button" data-category="Otros" onclick="selectCategory('Otros')" class="category-pill px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            Otros
+          </button>
         </div>
 
-        <!-- FILA 1: Producto 1, Producto 2 y Producto 3 con imagen e información -->
+        <!-- GRILLA DE PRODUCTOS CARGADOS DESDE Catalogo/Producto X/ -->
         <div class="parchment-row-panel p-4 sm:p-5">
-          <div id="grid-active-products" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"></div>
+          <div id="grid-catalog-products" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            <p class="col-span-full text-center text-sm text-amber-200/70 py-8">
+              Cargando reliquias desde la carpeta <code>Catalogo</code>...
+            </p>
+          </div>
         </div>
+      </section>
+    </div>
 
-        <!-- FILA 2: Producto 4, Producto 5 y Producto 6 sin imagen -->
-        <div class="parchment-row-panel p-4 sm:p-5">
-          <div id="grid-upcoming-products" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"></div>
-        </div>
+    <!-- ==========================================
+         VISTA 3: FICHA DE INFORMACIÓN DE PRODUCTO
+         ========================================== -->
+    <div id="view-product" class="hidden view-animate space-y-6">
+      <section class="max-w-4xl mx-auto forged-outer-frame p-4 sm:p-6 md:p-8 space-y-6" aria-label="Detalle del producto">
+        <span class="rivet top-2.5 left-2.5"></span>
+        <span class="rivet top-2.5 right-2.5"></span>
+        <span class="rivet bottom-2.5 left-2.5"></span>
+        <span class="rivet bottom-2.5 right-2.5"></span>
+
+        <div id="product-detail-content" class="parchment-row-panel p-4 sm:p-6"></div>
       </section>
     </div>
   </div>
 
-  <!-- PIE DE PÁGINA EN BARRA HORIZONTAL COMPLETA (SIN FRAME) -->
+  <!-- PIE DE PÁGINA EN BARRA HORIZONTAL COMPLETA -->
   <footer class="full-width-forge-footer px-4 sm:px-8 py-7" aria-label="Pie de página de La Forja Isekai">
     <div class="max-w-5xl mx-auto">
       <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
@@ -692,191 +769,419 @@
   </footer>
 
   <script>
-    // Navegación entre vistas (Inicio <-> Catálogo) en el mismo index.html
-    function navigateTo(viewName) {
-      const homeView = document.getElementById('view-home');
-      const catalogView = document.getElementById('view-catalog');
-      if (!homeView || !catalogView) return;
+    const INSTAGRAM_USERNAME = 'laforjaisekai';
+    const MERCADOLIBRE_DEFAULT_URL = 'https://www.mercadolibre.cl';
+    const CATALOG_BASE_DIR = 'Catalogo';
+    const MAX_PRODUCT_FOLDERS = 30;
+
+    let currentCurrency = 'CLP';
+    let currentCategory = 'Todos';
+    let currentViewName = 'home';
+    let selectedProductId = null;
+    let activeDetailImageIndex = 0;
+    let CATALOG_PRODUCTS = [];
+
+    // Precio base siempre en CLP; USD y EUR se calculan y redondean a 1 decimal (ej. $23,6 USD)
+    const EXCHANGE_RATES = {
+      CLP: { rate: 1, symbol: '$', suffix: ' CLP' },
+      USD: { rate: 1 / 950, symbol: '$', suffix: ' USD' },
+      EUR: { rate: 0.92 / 950, symbol: '€', suffix: ' EUR' }
+    };
+
+    function formatPrice(clpAmount) {
+      if (clpAmount == null || Number.isNaN(clpAmount)) return 'Próximamente';
+      const cfg = EXCHANGE_RATES[currentCurrency] || EXCHANGE_RATES.CLP;
+
+      if (currentCurrency === 'CLP') {
+        return `${cfg.symbol}${Math.round(clpAmount).toLocaleString('es-CL')}${cfg.suffix}`;
+      }
+
+      const converted = clpAmount * cfg.rate;
+      const roundedOneDecimal = Math.round(converted * 10) / 10;
+      const formattedDecimal = roundedOneDecimal.toLocaleString('es-CL', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      });
+      return `${cfg.symbol}${formattedDecimal}${cfg.suffix}`;
+    }
+
+    function normalizeCategory(rawCat) {
+      const clean = (rawCat || '').trim().toLowerCase();
+      if (clean === 'keycaps' || clean === 'keycap') return 'Keycaps';
+      if (clean === 'clickers' || clean === 'clicker') return 'Clickers';
+      return 'Otros';
+    }
+
+    function parseInfoTxt(text, folderPath, folderIndex) {
+      const data = {};
+      const lines = text.split(/\r?\n/);
+      for (const line of lines) {
+        const idx = line.indexOf(':');
+        if (idx === -1) continue;
+        const key = line.slice(0, idx).trim().toLowerCase();
+        const val = line.slice(idx + 1).trim();
+        if (key) data[key] = val;
+      }
+
+      const category = normalizeCategory(data.categoria || data.category || data.tipo);
+      const name = data.nombre || data.name || `Producto ${folderIndex}`;
+      const rawPrice = (data.precio || data.price || '').replace(/[^\d.-]/g, '');
+      const price = rawPrice ? Number(rawPrice) : null;
+      const sku = data.sku || `LFI-${String(folderIndex).padStart(3, '0')}`;
+      const description = data.descripcion || data.description || 'Pieza artesanal forjada a mano por La Forja Isekai.';
+      const material = data.material || 'Resina artesanal y acabado protector';
+      const measurements = data.medidas || data.measurements || 'Aprox. 18,5 × 18,5 × 16 mm';
+      const mlUrl = data.mercadolibre || data.ml || MERCADOLIBRE_DEFAULT_URL;
+
+      let images = [];
+      if (data.imagenes || data.images) {
+        const rawImgs = (data.imagenes || data.images).split(',').map(s => s.trim()).filter(Boolean);
+        images = rawImgs.map(img => img.startsWith('http') ? img : `${folderPath}/${img}`);
+      } else {
+        images = [
+          `${folderPath}/Imagen 1.png`,
+          `${folderPath}/Imagen 2.png`,
+          `${folderPath}/Imagen 3.png`
+        ];
+      }
+
+      return {
+        id: `prod-${folderIndex}`,
+        folderName: `Producto ${folderIndex}`,
+        folderPath,
+        category,
+        sku,
+        name,
+        price,
+        description,
+        material,
+        measurements,
+        mlUrl,
+        images,
+        primaryImage: images[0] || null
+      };
+    }
+
+    function checkImageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+    }
+
+    async function loadProductsFromCatalogFolders() {
+      const loaded = [];
+
+      for (let i = 1; i <= MAX_PRODUCT_FOLDERS; i++) {
+        const folderName = `Producto ${i}`;
+        const folderPath = `${CATALOG_BASE_DIR}/${folderName}`;
+        const infoUrl = `${folderPath}/info.txt`;
+
+        try {
+          const res = await fetch(infoUrl, { cache: 'no-store' });
+          if (!res.ok) {
+            if (loaded.length > 0 && i > loaded.length + 1) break;
+            continue;
+          }
+          const text = await res.text();
+          if (!text || !text.trim()) continue;
+
+          const product = parseInfoTxt(text, folderPath, i);
+
+          if (!/imagenes\s*:/i.test(text) && !/images\s*:/i.test(text)) {
+            const candidates = [
+              `${folderPath}/Imagen 1.png`,
+              `${folderPath}/Imagen 1.jpg`,
+              `${folderPath}/Imagen 1.webp`,
+              `${folderPath}/Imagen 2.png`,
+              `${folderPath}/Imagen 2.jpg`,
+              `${folderPath}/Imagen 2.webp`,
+              `${folderPath}/Imagen 3.png`,
+              `${folderPath}/Imagen 3.jpg`,
+              `${folderPath}/Imagen 3.webp`
+            ];
+            const existing = [];
+            for (const cand of candidates) {
+              if (await checkImageExists(cand)) {
+                existing.push(cand);
+              }
+            }
+            if (existing.length > 0) {
+              product.images = existing;
+              product.primaryImage = existing[0];
+            } else {
+              product.images = [];
+              product.primaryImage = null;
+            }
+          }
+
+          loaded.push(product);
+        } catch {
+          if (loaded.length > 0 && i > loaded.length + 1) break;
+        }
+      }
+
+      CATALOG_PRODUCTS = loaded;
+      if (CATALOG_PRODUCTS.length > 0 && !selectedProductId) {
+        selectedProductId = CATALOG_PRODUCTS[0].id;
+      }
+
+      renderCatalogGrid();
+      if (selectedProductId) {
+        renderProductDetail(selectedProductId, activeDetailImageIndex);
+      }
+      renderQuoteCart();
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === cat);
+      });
+      renderCatalogGrid();
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('grid-catalog-products');
+      if (!grid) return;
+
+      const filtered = currentCategory === 'Todos'
+        ? CATALOG_PRODUCTS
+        : CATALOG_PRODUCTS.filter(p => p.category === currentCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <p class="col-span-full text-center text-sm text-amber-200/75 py-8">
+            No hay productos en la categoría <strong>${currentCategory}</strong> dentro de <code>Catalogo/</code>.
+          </p>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const imgHtml = product.primaryImage
+          ? `<img src="${product.primaryImage}" alt="${product.name}" class="product-photo-crop select-none" />`
+          : `<span class="text-xs font-mono uppercase tracking-widest text-amber-200/55 px-2">Sin imagen</span>`;
+
+        return `
+          <article
+            onclick="openProductDetail('${product.id}')"
+            data-category="${product.category}"
+            class="product-card flex flex-col items-center text-center"
+          >
+            <div class="product-portrait-frame w-full aspect-square mb-3 flex items-center justify-center">
+              ${imgHtml}
+            </div>
+            <h2 class="product-title-text font-cinzel font-bold text-lg text-[#f3e5c8] transition-colors">
+              ${product.name}
+            </h2>
+            <p class="font-cinzel font-bold text-xl text-amber-300 mt-1">
+              ${formatPrice(product.price)}
+            </p>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); addToCart('${product.id}')"
+              class="forge-btn-secondary mt-3 px-3.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer"
+              ${product.price == null ? 'disabled' : ''}
+            >
+              Agregar al carro
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBreadcrumb(viewName, productId) {
+      const bar = document.getElementById('forge-breadcrumb-bar');
+      const trail = document.getElementById('forge-breadcrumb-trail');
+      if (!bar || !trail) return;
+
+      if (viewName === 'home') {
+        bar.classList.add('hidden');
+        trail.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
 
       if (viewName === 'catalog') {
-        homeView.classList.add('hidden');
+        trail.innerHTML = `
+          <a href="#inicio" onclick="event.preventDefault(); navigateTo('home');" class="breadcrumb-link">Inicio</a>
+          <span class="text-amber-500/70">&gt;</span>
+          <span class="text-amber-200 font-semibold">Catálogo</span>
+        `;
+        return;
+      }
+
+      const product = CATALOG_PRODUCTS.find(p => p.id === productId) || CATALOG_PRODUCTS[0];
+      const productLabel = product ? product.name : 'Producto';
+      trail.innerHTML = `
+        <a href="#inicio" onclick="event.preventDefault(); navigateTo('home');" class="breadcrumb-link">Inicio</a>
+        <span class="text-amber-500/70">&gt;</span>
+        <a href="#catalogo" onclick="event.preventDefault(); navigateTo('catalog');" class="breadcrumb-link">Catálogo</a>
+        <span class="text-amber-500/70">&gt;</span>
+        <span class="text-amber-200 font-semibold">${productLabel}</span>
+      `;
+    }
+
+    function navigateTo(viewName, productId = null, categoryFilter = null) {
+      const homeView = document.getElementById('view-home');
+      const catalogView = document.getElementById('view-catalog');
+      const productView = document.getElementById('view-product');
+      if (!homeView || !catalogView || !productView) return;
+
+      currentViewName = viewName;
+      homeView.classList.add('hidden');
+      catalogView.classList.add('hidden');
+      productView.classList.add('hidden');
+
+      if (viewName === 'catalog') {
+        if (categoryFilter) selectCategory(categoryFilter);
         catalogView.classList.remove('hidden');
         if (window.location.hash !== '#catalogo') {
           history.pushState(null, '', '#catalogo');
         }
+      } else if (viewName === 'product') {
+        if (productId) {
+          selectedProductId = productId;
+          activeDetailImageIndex = 0;
+        }
+        renderProductDetail(selectedProductId, activeDetailImageIndex);
+        productView.classList.remove('hidden');
+        const targetHash = `#producto-${selectedProductId}`;
+        if (window.location.hash !== targetHash) {
+          history.pushState(null, '', targetHash);
+        }
       } else {
-        catalogView.classList.add('hidden');
+        currentViewName = 'home';
         homeView.classList.remove('hidden');
         if (window.location.hash !== '#inicio' && window.location.hash !== '') {
           history.pushState(null, '', '#inicio');
         }
       }
 
+      renderBreadcrumb(currentViewName, selectedProductId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#catalogo') {
+    function openProductDetail(productId) {
+      navigateTo('product', productId);
+    }
+
+    function setDetailImage(idx) {
+      activeDetailImageIndex = idx;
+      renderProductDetail(selectedProductId, activeDetailImageIndex);
+    }
+
+    function renderProductDetail(productId, imgIdx = 0) {
+      const product = CATALOG_PRODUCTS.find(p => p.id === productId) || CATALOG_PRODUCTS[0];
+      const container = document.getElementById('product-detail-content');
+      if (!container || !product) return;
+
+      const imgs = product.images && product.images.length > 0 ? product.images : [];
+      const currentImg = imgs[imgIdx] || imgs[0] || null;
+
+      const mainImgHtml = currentImg
+        ? `<img src="${currentImg}" alt="${product.name}" class="product-photo-crop select-none" />`
+        : `<span class="text-xs font-mono uppercase tracking-widest text-amber-200/55 px-3">Sin imagen</span>`;
+
+      const thumbsHtml = imgs.length > 1
+        ? `<div class="flex items-center gap-2 mt-3 overflow-x-auto pb-1">
+            ${imgs.map((src, idx) => `
+              <button
+                type="button"
+                onclick="setDetailImage(${idx})"
+                class="w-16 h-16 rounded-md overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${idx === imgIdx ? 'border-amber-400 scale-105' : 'border-stone-700 opacity-75 hover:opacity-100'}"
+                aria-label="Ver imagen ${idx + 1}"
+              >
+                <img src="${src}" alt="${product.name} vista ${idx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join('')}
+          </div>`
+        : '';
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="product-portrait-frame w-full aspect-square flex items-center justify-center">
+              ${mainImgHtml}
+            </div>
+            ${thumbsHtml}
+          </div>
+
+          <div class="space-y-4 text-left">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300/80">
+                <span>SKU: ${product.sku}</span>
+                <span>•</span>
+                <span>Categoría: ${product.category}</span>
+              </div>
+              <h1 class="font-cinzel font-bold text-2xl sm:text-3xl text-[#f3e5c8] mt-1">
+                ${product.name}
+              </h1>
+              <p class="font-cinzel font-bold text-2xl text-amber-300 mt-2">
+                ${formatPrice(product.price)}
+              </p>
+            </div>
+
+            <div>
+              <h2 class="font-cinzel font-bold text-sm uppercase tracking-wider text-amber-200 mb-1">
+                Descripción
+              </h2>
+              <p class="text-sm text-amber-100/85 leading-relaxed">
+                ${product.description}
+              </p>
+            </div>
+
+            <div class="bg-black/40 border border-amber-800/35 rounded-lg p-3.5 space-y-1.5 text-xs sm:text-sm">
+              <h2 class="font-cinzel font-bold text-sm uppercase tracking-wider text-amber-200 mb-1.5">
+                Detalles
+              </h2>
+              <p><strong class="text-amber-300">Material:</strong> ${product.material}</p>
+              <p><strong class="text-amber-300">Medidas aproximadas:</strong> ${product.measurements}</p>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="forge-btn-primary w-full py-3 px-4 rounded-lg text-sm cursor-pointer"
+                ${product.price == null ? 'disabled' : ''}
+              >
+                Agregar al carro
+              </button>
+
+              <a
+                href="${product.mlUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mercadolibre-btn w-full py-2.5 px-4 rounded-lg text-sm text-center block"
+              >
+                Ver en MercadoLibre
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener('hashchange', syncRouteFromHash);
+
+    function syncRouteFromHash() {
+      const h = window.location.hash || '';
+      if (h === '#catalogo') {
         navigateTo('catalog');
+      } else if (h.startsWith('#producto-')) {
+        const pid = h.replace('#producto-', '');
+        navigateTo('product', pid);
       } else {
         navigateTo('home');
       }
-    });
-
-    // Contenido desplegable del pie de página
-    const FOOTER_DETAILS = {
-      quienes: '<strong>Quiénes somos:</strong> Taller artesanal de keycaps y reliquias esculpidas a mano inspiradas en mundos de fantasía.',
-      reembolso: '<strong>Política de reembolso:</strong> Revisamos cualquier incidencia o daño de envío dentro de los primeros 7 días tras recibir tu pedido.',
-      faq: '<strong>FAQ:</strong> Nuestras piezas son compatibles con switches mecánicos estilo MX (+) y se fabrican en lotes artesanales.',
-      contacto: '<strong>Contacto:</strong> Escríbenos a <strong>contacto@laforjaisekai.cl</strong> o contáctanos por Discord e Instagram.'
-    };
-    let activeFooterKey = null;
-
-    function toggleFooterInfo(key) {
-      const panel = document.getElementById('footer-info-panel');
-      if (activeFooterKey === key && !panel.classList.contains('hidden')) {
-        panel.classList.add('hidden');
-        activeFooterKey = null;
-        return;
-      }
-      activeFooterKey = key;
-      panel.innerHTML = FOOTER_DETAILS[key] || '';
-      panel.classList.remove('hidden');
     }
 
-    // Configuración de moneda y productos
-    const INSTAGRAM_USERNAME = 'laforjaisekai';
-    let currentCurrency = 'USD';
-    const EXCHANGE_RATES = {
-      USD: { rate: 1, symbol: '$', suffix: ' USD', decimals: 0 },
-      EUR: { rate: 0.92, symbol: '€', suffix: ' EUR', decimals: 2 },
-      CLP: { rate: 950, symbol: '$', suffix: ' CLP', decimals: 0 }
-    };
-
-    function formatPrice(usdAmount) {
-      if (usdAmount == null) return 'Próximamente';
-      const cfg = EXCHANGE_RATES[currentCurrency] || EXCHANGE_RATES.USD;
-      const converted = usdAmount * cfg.rate;
-      if (currentCurrency === 'CLP') {
-        return `${cfg.symbol}${(Math.round(converted / 100) * 100).toLocaleString('es-CL')}${cfg.suffix}`;
-      }
-      if (currentCurrency === 'EUR') {
-        return `${cfg.symbol}${converted.toFixed(cfg.decimals)}${cfg.suffix}`;
-      }
-      return `${cfg.symbol}${Math.round(converted)}${cfg.suffix}`;
-    }
-
-    const CATALOG_PRODUCTS = [
-      {
-        id: 'producto-1',
-        sku: 'LFI-001',
-        name: 'Producto 1',
-        info: 'Keycap artesanal esculpida a mano, compatibilidad MX (+) y acabado protector.',
-        price: 25,
-        imageFile: 'Product 1.png',
-        hasImage: true
-      },
-      {
-        id: 'producto-2',
-        sku: 'LFI-002',
-        name: 'Producto 2',
-        info: 'Pieza de colección moldeada en resina con sombreado detallado para fila R1 / Esc.',
-        price: 25,
-        imageFile: 'Product 2.png',
-        hasImage: true
-      },
-      {
-        id: 'producto-3',
-        sku: 'LFI-003',
-        name: 'Producto 3',
-        info: 'Escultura de fantasía de edición artesanal con encaje firme para switches mecánicos.',
-        price: 25,
-        imageFile: 'Product 3.png',
-        hasImage: true
-      },
-      {
-        id: 'producto-4',
-        sku: 'LFI-004',
-        name: 'Producto 4',
-        info: 'Próxima reliquia de la forja en preparación.',
-        price: null,
-        imageFile: null,
-        hasImage: false
-      },
-      {
-        id: 'producto-5',
-        sku: 'LFI-005',
-        name: 'Producto 5',
-        info: 'Próxima reliquia de la forja en preparación.',
-        price: null,
-        imageFile: null,
-        hasImage: false
-      },
-      {
-        id: 'producto-6',
-        sku: 'LFI-006',
-        name: 'Producto 6',
-        info: 'Próxima reliquia de la forja en preparación.',
-        price: null,
-        imageFile: null,
-        hasImage: false
-      }
-    ];
-
-    function renderCatalogSections() {
-      const activeContainer = document.getElementById('grid-active-products');
-      const upcomingContainer = document.getElementById('grid-upcoming-products');
-      if (!activeContainer || !upcomingContainer) return;
-
-      const activeItems = CATALOG_PRODUCTS.filter(p => p.hasImage);
-      const upcomingItems = CATALOG_PRODUCTS.filter(p => !p.hasImage);
-
-      activeContainer.innerHTML = activeItems.map(product => `
-        <article class="product-card flex flex-col items-center text-center">
-          <div class="product-portrait-frame w-full aspect-square mb-3">
-            <img
-              src="${product.imageFile}"
-              alt="${product.name}"
-              class="product-photo-crop select-none"
-            />
-          </div>
-          <h2 class="product-title-text font-cinzel font-bold text-lg text-[#f3e5c8] transition-colors">
-            ${product.name}
-          </h2>
-          <p class="font-cinzel font-bold text-xl text-amber-300 mt-1">
-            ${formatPrice(product.price)}
-          </p>
-          <p class="text-xs text-amber-100/80 mt-2 leading-relaxed">
-            ${product.info}
-          </p>
-          <button
-            type="button"
-            onclick="addToQuote('${product.id}')"
-            class="forge-btn-secondary mt-3 px-3.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer"
-          >
-            + Cotizar
-          </button>
-        </article>
-      `).join('');
-
-      upcomingContainer.innerHTML = upcomingItems.map(product => `
-        <article class="flex flex-col items-center text-center opacity-90">
-          <div class="product-portrait-frame w-full aspect-square mb-3 flex items-center justify-center">
-            <span class="text-xs font-mono uppercase tracking-widest text-amber-200/55 px-2">
-              Sin imagen
-            </span>
-          </div>
-          <h2 class="font-cinzel font-bold text-lg text-[#f3e5c8]">
-            ${product.name}
-          </h2>
-          <p class="text-xs text-amber-200/70 mt-1.5">
-            ${product.info}
-          </p>
-        </article>
-      `).join('');
-    }
-
-    // Carro de cotización
+    // Carro de compras
     let quoteCart = [];
     const quoteDrawer = document.getElementById('quote-drawer');
     const cartBackdrop = document.getElementById('cart-backdrop');
@@ -897,7 +1202,7 @@
       quoteDrawer.classList.add('translate-x-full');
     }
 
-    function addToQuote(productId) {
+    function addToCart(productId) {
       const product = CATALOG_PRODUCTS.find(p => p.id === productId);
       if (!product || product.price == null) return;
       const existing = quoteCart.find(item => item.id === productId);
@@ -919,37 +1224,37 @@
       const totalItems = quoteCart.reduce((acc, item) => acc + item.qty, 0);
       cartBadge.textContent = totalItems;
       if (quoteCart.length === 0) {
-        cartItemsContainer.innerHTML = `<div class="text-center py-12 text-stone-400 text-sm space-y-2"><p class="text-2xl">⚒️</p><p>Tu pergamino de cotización está vacío.</p></div>`;
+        cartItemsContainer.innerHTML = `<div class="text-center py-12 text-stone-400 text-sm space-y-2"><p class="text-2xl">⚒️</p><p>Tu carro está vacío.</p></div>`;
         cartTotalDisplay.textContent = formatPrice(0);
         sendIgQuoteBtn.disabled = true;
         return;
       }
       sendIgQuoteBtn.disabled = false;
-      let totalUsd = 0;
+      let totalClp = 0;
       cartItemsContainer.innerHTML = quoteCart.map(item => {
         const product = CATALOG_PRODUCTS.find(p => p.id === item.id);
         if (!product || product.price == null) return '';
-        const subtotalUsd = product.price * item.qty;
-        totalUsd += subtotalUsd;
-        return `<div class="bg-stone-950/80 border border-amber-900/40 rounded-lg p-3 flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><h4 class="font-cinzel font-bold text-sm text-amber-200 truncate">${product.name}</h4><p class="text-xs text-amber-100/80 mt-0.5">${formatPrice(subtotalUsd)}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="updateQuoteQty('${product.id}', -1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">-</button><span class="w-6 text-center text-xs font-bold text-amber-100">${item.qty}</span><button type="button" onclick="updateQuoteQty('${product.id}', 1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">+</button></div></div>`;
+        const subtotalClp = product.price * item.qty;
+        totalClp += subtotalClp;
+        return `<div class="bg-stone-950/80 border border-amber-900/40 rounded-lg p-3 flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><h4 class="font-cinzel font-bold text-sm text-amber-200 truncate">${product.name}</h4><p class="text-xs text-amber-100/80 mt-0.5">${formatPrice(subtotalClp)}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="updateQuoteQty('${product.id}', -1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">-</button><span class="w-6 text-center text-xs font-bold text-amber-100">${item.qty}</span><button type="button" onclick="updateQuoteQty('${product.id}', 1)" class="forge-btn-secondary w-7 h-7 rounded text-xs font-bold cursor-pointer">+</button></div></div>`;
       }).join('');
-      cartTotalDisplay.textContent = formatPrice(totalUsd);
+      cartTotalDisplay.textContent = formatPrice(totalClp);
     }
 
     function buildQuoteMessage() {
-      let totalUsd = 0;
+      let totalClp = 0;
       const lines = quoteCart.map(item => {
         const product = CATALOG_PRODUCTS.find(p => p.id === item.id);
         const subtotal = product.price * item.qty;
-        totalUsd += subtotal;
-        return `• ${item.qty}x ${product.name} (${product.sku}) — ${formatPrice(subtotal)}`;
+        totalClp += subtotal;
+        return `• ${item.qty}x ${product.name} (${product.sku} · ${product.category}) — ${formatPrice(subtotal)}`;
       });
       return [
-        `¡Hola La Forja Isekai! ⚒️ Quisiera cotizar:`,
+        `¡Hola La Forja Isekai! ⚒️ Quisiera pedir:`,
         ``,
         ...lines,
         ``,
-        `Total estimado: ${formatPrice(totalUsd)}`
+        `Total estimado: ${formatPrice(totalClp)}`
       ].join('\n');
     }
 
@@ -969,6 +1274,26 @@
       copyFeedback.classList.remove('hidden');
     }
 
+    const FOOTER_DETAILS = {
+      quienes: '<strong>Quiénes somos:</strong> Taller artesanal de keycaps, clickers y reliquias esculpidas a mano inspiradas en mundos de fantasía.',
+      reembolso: '<strong>Política de reembolso:</strong> Revisamos cualquier incidencia o daño de envío dentro de los primeros 7 días tras recibir tu pedido.',
+      faq: '<strong>FAQ:</strong> Nuestras piezas son compatibles con switches mecánicos estilo MX (+) y se fabrican en lotes artesanales.',
+      contacto: '<strong>Contacto:</strong> Escríbenos a <strong>contacto@laforjaisekai.cl</strong> o contáctanos por Discord e Instagram.'
+    };
+    let activeFooterKey = null;
+
+    function toggleFooterInfo(key) {
+      const panel = document.getElementById('footer-info-panel');
+      if (activeFooterKey === key && !panel.classList.contains('hidden')) {
+        panel.classList.add('hidden');
+        activeFooterKey = null;
+        return;
+      }
+      activeFooterKey = key;
+      panel.innerHTML = FOOTER_DETAILS[key] || '';
+      panel.classList.remove('hidden');
+    }
+
     document.getElementById('open-cart-btn').addEventListener('click', openQuoteDrawer);
     document.getElementById('close-cart-btn').addEventListener('click', closeQuoteDrawer);
     cartBackdrop.addEventListener('click', closeQuoteDrawer);
@@ -983,7 +1308,10 @@
 
     document.getElementById('currency-selector').addEventListener('change', (e) => {
       currentCurrency = e.target.value;
-      renderCatalogSections();
+      renderCatalogGrid();
+      if (selectedProductId) {
+        renderProductDetail(selectedProductId, activeDetailImageIndex);
+      }
       renderQuoteCart();
     });
 
@@ -1024,15 +1352,12 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderCatalogSections();
+    window.addEventListener('DOMContentLoaded', async () => {
       renderMediaCarousel();
       renderQuoteCart();
       createForgeSparks();
-
-      if (window.location.hash === '#catalogo') {
-        navigateTo('catalog');
-      }
+      await loadProductsFromCatalogFolders();
+      syncRouteFromHash();
     });
   </script>
 </body>
