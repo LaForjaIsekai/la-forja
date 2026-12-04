@@ -1,0 +1,9 @@
+Categoria: Keycaps
+Nombre: Patita Gato
+Precio: 15900
+SKU: LF-KC03
+Descripcion: Keycap artesanal esculpida a mano con acabado brillante y encaje MX (+).
+Material: Resina artesanal y acabado protector
+Medidas: Aprox. 18,1 x 18,1 x 16 mm
+MercadoLibre: https://www.mercadolibre.cl
+Imagenes: Product 3.png, Imagen 2.png
