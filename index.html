@@ -18,7 +18,7 @@
       --forge-bg: #110c09;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -444,6 +444,29 @@
       color: #fde68a;
     }
 
+    .faq-question-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(28, 21, 16, 0.85);
+      border: 1px solid rgba(154, 107, 38, 0.35);
+      color: #f3e5c8;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-question-btn:hover {
+      border-color: #e5b96c;
+      color: #fde68a;
+      background: rgba(38, 28, 21, 0.95);
+    }
+
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -753,7 +776,7 @@
         <button type="button" onclick="toggleFooterInfo('contacto')" class="footer-link-title">Contacto</button>
       </div>
 
-      <div id="footer-info-panel" class="hidden mt-5 p-4 rounded-lg bg-black/55 border border-amber-800/40 text-center text-xs sm:text-sm text-amber-100/90 max-w-2xl mx-auto"></div>
+      <div id="footer-info-panel" class="hidden mt-5 p-4 rounded-lg bg-black/55 border border-amber-800/40 text-xs sm:text-sm text-amber-100/90 max-w-2xl mx-auto"></div>
 
       <div class="mt-6 pt-5 border-t border-amber-900/35 flex flex-col items-center justify-center gap-3 text-center">
         <img
@@ -1274,11 +1297,67 @@
       copyFeedback.classList.remove('hidden');
     }
 
+    const FAQ_ITEMS = [
+      {
+        q: '¿Utilizan Inteligencia Artificial en sus creaciones?',
+        a: 'La conceptualización de cada diseño nace 100% de nuestro proceso creativo y lluvia de ideas. Utilizamos herramientas de IA únicamente como apoyo en la etapa de bocetaje para ajustar proporciones, balance estructural y paletas de color. A partir de ahí, todo el modelado y esculpido 3D es realizado de forma 100% manual en software digital. Luego desarrollamos prototipos mediante impresión 3D FDM y, según las características de cada pieza, pasamos a producción final en FDM de alta precisión o mediante moldes y vaciados en resina de poliuretano (PU).'
+      },
+      {
+        q: '¿Con qué teclados son compatibles las keycaps?',
+        a: 'Nuestras keycaps están diseñadas con encaje en cruz estándar (+), por lo que son compatibles con interruptores (switches) Cherry MX y la gran mayoría de sus variantes o clones del mercado (como Gateron, Kailh, Outemu, Akko, entre otros). Si tienes dudas sobre un teclado mecánico específico, escríbenos antes de comprar y lo revisamos juntos.'
+      },
+      {
+        q: '¿Venden productos importados o de reventa?',
+        a: 'No. En La Forja Isekai no compramos mercancía genérica para revender; diseñamos y fabricamos cada una de nuestras piezas en nuestro propio taller. Además, abrimos espacio en nuestro catálogo para colaborar con otros creadores independientes, dándoles visibilidad y sumando propuestas auténticas a la tienda.'
+      },
+      {
+        q: '¿Realizan diseños o pedidos personalizados?',
+        a: 'Sí, trabajamos tanto en el desarrollo de diseños a medida como en la producción de piezas personalizadas. Si tienes una idea para tu setup, marca o comunidad, contáctanos directamente por Discord para evaluar la viabilidad, tiempos y cotizar tu proyecto.'
+      },
+      {
+        q: '¿Trabajan con modelo Dropshipping?',
+        a: 'Es una modalidad que tenemos en el radar a futuro, pero por el momento preferimos establecer acuerdos comerciales directos con precios preferenciales por volumen. De esta forma, tiendas o creadores pueden adquirir stock propio y vender nuestros productos desde sus plataformas con un buen margen.'
+      },
+      {
+        q: '¿Cómo debo cuidar y limpiar mis keycaps o figuras artesanales?',
+        a: 'Nuestras piezas se fabrican directamente con resina pigmentada en masa (no pintada por encima), y en los pocos modelos que llevan detalles pintados, los protegemos con un sello de 3 capas de barniz de poliuretano (PU) de alta resistencia. Por esto, puedes limpiarlas sin problemas con agua, jabón neutro y un paño suave. Solo recomendamos evitar esponjas metálicas, limpiadores abrasivos o sumergirlas en solventes fuertes como acetona para conservar intacto su acabado y brillo original.'
+      }
+    ];
+
+    function toggleFaqAnswer(index) {
+      const answerEl = document.getElementById(`faq-answer-${index}`);
+      const iconEl = document.getElementById(`faq-icon-${index}`);
+      if (!answerEl) return;
+      const isHidden = answerEl.classList.contains('hidden');
+      answerEl.classList.toggle('hidden', !isHidden);
+      if (iconEl) iconEl.textContent = isHidden ? '−' : '+';
+    }
+
     const FOOTER_DETAILS = {
-      quienes: '<strong>Quiénes somos:</strong> Taller artesanal de keycaps, clickers y reliquias esculpidas a mano inspiradas en mundos de fantasía.',
-      reembolso: '<strong>Política de reembolso:</strong> Revisamos cualquier incidencia o daño de envío dentro de los primeros 7 días tras recibir tu pedido.',
-      faq: '<strong>FAQ:</strong> Nuestras piezas son compatibles con switches mecánicos estilo MX (+) y se fabrican en lotes artesanales.',
-      contacto: '<strong>Contacto:</strong> Escríbenos a <strong>contacto@laforjaisekai.cl</strong> o contáctanos por Discord e Instagram.'
+      quienes: `<div class="text-center leading-relaxed"><strong class="text-amber-300">Quiénes somos:</strong> Empresa enfocada en el desarrollo creativo y la elaboración de propuestas originales inspiradas en mundos de fantasía y aventura. Trabajamos con un enfoque artesanal y estratégico, transformando ideas en productos o experiencias sólidas, memorables y bien ejecutadas. Nuestro propósito es ofrecer creaciones auténticas que conecten con el público y aporten valor real en cada entrega.</div>`,
+      reembolso: `<div class="text-center leading-relaxed"><strong class="text-amber-300">Política de reembolso:</strong> Revisamos cualquier incidencia o daño de envío dentro de los primeros 7 días tras recibir tu pedido.</div>`,
+      faq: `<div class="space-y-2.5 text-left">
+        <p class="font-cinzel font-bold text-amber-300 text-center mb-3">Preguntas Frecuentes</p>
+        ${FAQ_ITEMS.map((item, idx) => `
+          <div>
+            <button type="button" onclick="toggleFaqAnswer(${idx})" class="faq-question-btn text-xs sm:text-sm">
+              <span>${item.q}</span>
+              <span id="faq-icon-${idx}" class="text-amber-300 font-bold text-base shrink-0">+</span>
+            </button>
+            <div id="faq-answer-${idx}" class="hidden mt-1.5 px-3 py-2.5 rounded-lg bg-black/50 border border-amber-900/30 text-amber-100/85 leading-relaxed">
+              ${item.a}
+            </div>
+          </div>
+        `).join('')}
+      </div>`,
+      contacto: `<div class="text-center space-y-2">
+        <p><strong class="text-amber-300">Contacto:</strong> Escríbenos directamente por nuestras redes oficiales:</p>
+        <div class="flex items-center justify-center gap-5 pt-1">
+          <a href="https://instagram.com/${INSTAGRAM_USERNAME}" target="_blank" rel="noopener noreferrer" class="breadcrumb-link font-semibold">Instagram (@${INSTAGRAM_USERNAME})</a>
+          <span class="text-amber-600/60">•</span>
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="breadcrumb-link font-semibold">Discord</a>
+        </div>
+      </div>`
     };
     let activeFooterKey = null;
 
