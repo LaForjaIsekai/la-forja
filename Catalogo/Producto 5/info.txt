@@ -6,4 +6,4 @@ Descripcion: Keycap artesanal esculpida en digital con acabado brillante y encaj
 Material: Resina Poliuretano y Epoxica 
 Medidas: Aprox. 18,1 x 18,1 x 16 mm
 MercadoLibre: https://www.mercadolibre.cl
-Imagenes: Product 1.png, Imagen 1.png , Imagen 2.png , Imagen 3.png
+Imagenes: Product1.png, Imagen 1.png , Imagen 2.png , Imagen 3.png
